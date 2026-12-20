@@ -49,8 +49,8 @@ class ChopService : Service(), SensorEventListener {
 
         // Shake detection tuning
         private const val GRAVITY_ALPHA = 0.92f      // low-pass filter used to remove gravity
-        private const val SHAKE_PEAKS = 4            // 4 direction reversals is about two shakes
-        private const val PEAK_MIN_GAP_MS = 70L      // ignore the rest of the same jolt
+        private const val SHAKE_PEAKS = 3            // 3 jolts (shake-and-back-and-forth) is a quick double shake
+        private const val PEAK_MIN_GAP_MS = 45L      // ignore the rest of the same jolt
         private const val PEAK_MAX_GAP_MS = 600L     // a pause this long cancels the shake
         private const val SHAKE_WINDOW_MS = 1400L    // whole shake must finish within this
         private const val COOLDOWN_MS = 1000L        // ignore sensor noise right after a toggle
@@ -70,7 +70,7 @@ class ChopService : Service(), SensorEventListener {
     private var strobing = false
     private var strobePhase = false
     private var strobeMs = ChopPrefs.DEFAULT_STROBE_MS
-    private var threshold = 10f
+    private var threshold = 3.4f
 
     // Shake state
     private val gravity = FloatArray(3)
@@ -227,8 +227,8 @@ class ChopService : Service(), SensorEventListener {
 
     private fun loadSensitivity(p: SharedPreferences) {
         val s = p.getFloat(ChopPrefs.KEY_SENSITIVITY, ChopPrefs.DEFAULT_SENSITIVITY).coerceIn(1f, 10f)
-        // 10 = most sensitive. Range is about 6.5 to 15 m/s² of non-gravity acceleration.
-        threshold = 16f - 0.95f * s
+        // 10 = most sensitive. Range is about 2 to 8.3 m/s² of non-gravity acceleration.
+        threshold = 9f - 0.7f * s
     }
 
     // endregion

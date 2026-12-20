@@ -72,7 +72,7 @@ jobs:
           test -f "$APK"
           "$JAVA_HOME/bin/keytool" -printcert -jarfile "$APK"
 
-      - name: Create flat APK ZIP
+      - name: Stage APK
         shell: bash
         run: |
           mkdir -p output
@@ -83,13 +83,12 @@ jobs:
           fi
           test -f "$APK"
           cp "$APK" output/ChopFlash-armv7a.apk
-          cd output
-          zip -j ../ChopFlash-armv7a.zip ChopFlash-armv7a.apk
 
-      - name: Upload APK ZIP
-        uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
         with:
-          name: ChopFlash-armv7a
-          path: ChopFlash-armv7a.zip
+          name: ChopFlash-armv7a.apk
+          path: output/ChopFlash-armv7a.apk
+          archive: false
           if-no-files-found: error
           retention-days: 30

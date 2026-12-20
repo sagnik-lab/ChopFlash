@@ -15,6 +15,7 @@ android {
     kotlinOptions {
     jvmTarget = "17"
 }
+
     defaultConfig {
         applicationId = "com.chopflash.app"
         minSdk = 23

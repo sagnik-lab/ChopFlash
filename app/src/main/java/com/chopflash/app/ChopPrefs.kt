@@ -15,7 +15,7 @@ object ChopPrefs {
     const val KEY_SHAKE_ON = "shake_on"
     const val KEY_STROBING = "strobing"
 
-    const val DEFAULT_SENSITIVITY = 5f
+    const val DEFAULT_SENSITIVITY = 8f
     const val DEFAULT_STROBE_MS = 100L
     const val MIN_STROBE_MS = 20L
     const val MAX_STROBE_MS = 10_000L
