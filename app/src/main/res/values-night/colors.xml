@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark scheme -->
+<resources>
+    <color name="md_primary">#A9D0AD</color>
+    <color name="md_on_primary">#0A3818</color>
+    <color name="md_primary_container">#275130</color>
+    <color name="md_on_primary_container">#C5EDC9</color>
+    <color name="md_secondary">#B7CCB7</color>
+    <color name="md_on_secondary">#233526</color>
+    <color name="md_secondary_container">#394B3B</color>
+    <color name="md_on_secondary_container">#D3E8D2</color>
+    <color name="md_tertiary">#FDBA54</color>
+    <color name="md_on_tertiary">#442B00</color>
+    <color name="md_tertiary_container">#624000</color>
+    <color name="md_on_tertiary_container">#FFDDB2</color>
+    <color name="md_error">#FA746F</color>
+    <color name="md_on_error">#490006</color>
+    <color name="md_error_container">#871F21</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+    <color name="md_background">#101510</color>
+    <color name="md_on_background">#DFE8DD</color>
+    <color name="md_surface">#101510</color>
+    <color name="md_on_surface">#DFE8DD</color>
+    <color name="md_surface_variant">#424A42</color>
+    <color name="md_on_surface_variant">#C0C9BE</color>
+    <color name="md_outline">#8A938A</color>
+    <color name="md_outline_variant">#424A42</color>
+    <color name="md_surface_dim">#101510</color>
+    <color name="md_surface_bright">#363B35</color>
+    <color name="md_surface_container_lowest">#0B0F0C</color>
+    <color name="md_surface_container_low">#181D18</color>
+    <color name="md_surface_container">#1C211C</color>
+    <color name="md_surface_container_high">#262B26</color>
+    <color name="md_surface_container_highest">#313631</color>
+    <color name="md_inverse_surface">#DFE8DD</color>
+    <color name="md_inverse_on_surface">#2C342D</color>
+    <color name="md_inverse_primary">#3A6945</color>
+</resources>

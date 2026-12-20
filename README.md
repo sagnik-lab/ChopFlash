@@ -1,6 +1,6 @@
 # ChopFlash
 
-Android Kotlin flashlight app with chop gesture, manual torch control, strobe interval and Material Components UI.
+Android Kotlin flashlight app with a shake gesture, manual torch control, adjustable strobe and a Material 3 UI.
 
 ## GitHub Codespaces: create your permanent signing key
 
