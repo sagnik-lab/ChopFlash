@@ -1,0 +1,57 @@
+name: Build ChopFlash APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    tags: [ "v*" ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Build 32-bit ARM debug APK
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Package APK at ZIP root
+        shell: bash
+        run: |
+          mkdir -p dist
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK"
+          cp "$APK" dist/ChopFlash-armeabi-v7a.apk
+          cd dist
+          zip -j ChopFlash-Android-32bit.zip ChopFlash-armeabi-v7a.apk
+          echo "Package contents:"
+          unzip -l ChopFlash-Android-32bit.zip
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChopFlash-Android-32bit
+          path: dist/ChopFlash-Android-32bit.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach ZIP to GitHub Release when building a version tag
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/ChopFlash-Android-32bit.zip --title "ChopFlash $GITHUB_REF_NAME" --notes "32-bit ARM (armeabi-v7a) Android APK package."
