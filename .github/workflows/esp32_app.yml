@@ -1,5 +1,5 @@
 
-name: Build ESP32 Remote App 
+name: Build ESP32 IR Remote APK
 
 on:
   workflow_dispatch:
@@ -25,51 +25,46 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools'
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
 
-      - name: Extract Android project ZIP
+      - name: Extract source ZIP
         shell: bash
         run: |
           set -euo pipefail
 
-          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' \
+          ZIP_FILE=$(find . -maxdepth 1 -type f \
+            -iname '*.zip' \
             ! -iname '*firmware*' | head -n 1)
 
           if [ -z "$ZIP_FILE" ]; then
-            echo "ERROR: Android project ZIP not found!"
+            echo "ERROR: Source ZIP not found!"
             exit 1
           fi
 
           mkdir -p extracted
           unzip -q "$ZIP_FILE" -d extracted
 
-          SETTINGS=$(find extracted -type f \
-            \( -name settings.gradle -o -name settings.gradle.kts \) \
-            | head -n 1)
+          PROJECT_DIR="extracted/ESP32_IR_Remote_Project/android"
 
-          if [ -z "$SETTINGS" ]; then
-            echo "ERROR: Gradle settings file not found!"
+          if [ ! -f "$PROJECT_DIR/settings.gradle.kts" ]; then
+            echo "ERROR: Android project not found!"
             exit 1
           fi
 
-          PROJECT_DIR=$(dirname "$SETTINGS")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-          echo "Android project: $PROJECT_DIR"
+      - name: Install Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-      - name: Build Debug APK
-        shell: bash
+      - name: Build APK
         run: |
-          set -euo pipefail
           cd "$PROJECT_DIR"
-
-          if [ ! -f gradlew ]; then
-            echo "ERROR: Gradle wrapper not found!"
-            exit 1
-          fi
-
-          chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug
+          gradle --no-daemon --stacktrace assembleDebug
 
       - name: Collect APK
         shell: bash
@@ -83,13 +78,13 @@ jobs:
             -exec cp {} output/ \;
 
           if [ -z "$(ls -A output)" ]; then
-            echo "ERROR: No APK generated!"
+            echo "ERROR: APK was not generated!"
             exit 1
           fi
 
           ls -lh output/
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ESP32-IR-Remote-APK
