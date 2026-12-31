@@ -71,7 +71,7 @@ class MainActivity : Activity() {
             setHintTextColor(muted)
             setTextColor(white)
             textSize = 16f
-            singleLine = true
+            setSingleLine(true)
             inputType = InputType.TYPE_CLASS_NUMBER
             setPadding(dp(12), 0, dp(12), 0)
             setBackgroundColor(Color.rgb(28, 28, 28))
@@ -205,7 +205,7 @@ class MainActivity : Activity() {
         setTextColor(white)
         setText(initial)
         textSize = 14f
-        singleLine = true
+        setSingleLine(true)
         inputType = InputType.TYPE_CLASS_NUMBER
         setPadding(dp(12), 0, dp(12), 0)
         setBackgroundColor(Color.rgb(28, 28, 28))
